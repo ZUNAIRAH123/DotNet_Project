@@ -1,0 +1,20 @@
+@model List<Product>
+@{ ViewData["Title"] = "Home"; }
+<div class="hero p-4 p-md-5 mb-4 rounded-3">
+    <h1>Accessories for every phone</h1>
+    <p class="lead">Audio, charging and protection. Cash on delivery across Pakistan. Free delivery from @OrderService.FreeDeliveryFrom.Money().</p>
+    <a class="btn btn-light" asp-controller="Products" asp-action="Index">Shop now</a>
+</div>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    @foreach (Category c in ViewBag.Categories)
+    {
+        <a class="btn btn-outline-secondary" asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id">@c.Name</a>
+    }
+</div>
+<h2 class="h4">New arrivals</h2>
+<div class="row g-3">
+    @foreach (var p in Model)
+    {
+        <div class="col-sm-6 col-lg-3"><partial name="_ProductCard" model="p" /></div>
+    }
+</div>

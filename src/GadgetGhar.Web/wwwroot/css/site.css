@@ -1,0 +1,17 @@
+:root { --brand: #0f766e; --brand-dark: #115e59; }
+body { background: #fafbfb; }
+a { color: var(--brand); }
+.brand-bar, .hero { background: var(--brand); color: #fff; }
+.btn-primary { --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-border-color: var(--brand-dark); }
+.nav-pills { --bs-nav-pills-link-active-bg: var(--brand); }
+.pagination { --bs-pagination-active-bg: var(--brand); --bs-pagination-active-border-color: var(--brand); }
+.product-card { transition: box-shadow .15s ease; }
+.product-card:hover { box-shadow: 0 .5rem 1rem rgba(0,0,0,.1); }
+.product-img { aspect-ratio: 4 / 3; object-fit: cover; }
+.thumb { max-width: 160px; border-radius: .5rem; }
+.qty { width: 90px; }
+.stars { color: #b45309; }
+.stat { border-left: 4px solid var(--brand); }
+@media print { nav, footer, form, .nav-pills { display: none !important; } }

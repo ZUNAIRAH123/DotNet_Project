@@ -1,0 +1,16 @@
+@model List<CustomerRow>
+@{ ViewData["Title"] = "Customers"; }
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Name</td><td>@c.Email</td><td>@c.Phone</td><td>@c.OrderCount</td><td>@(c.IsBlocked ? "Blocked" : "Active")</td>
+            <td><form asp-action="ToggleBlock" asp-route-id="@c.Id" method="post" data-confirm="Are you sure?">
+                <button class="btn btn-sm btn-outline-secondary">@(c.IsBlocked ? "Unblock" : "Block")</button>
+            </form></td>
+        </tr>
+    }
+    </tbody>
+</table></div>

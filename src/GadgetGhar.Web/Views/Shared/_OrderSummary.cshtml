@@ -1,0 +1,18 @@
+@model Order
+<h1 class="h3">Order @Model.OrderNumber</h1>
+<p>@Model.OrderDate.Local() | Status: <span class="badge text-bg-info">@Model.Status</span>
+   | Payment: @Model.Payment?.Method (@Model.Payment?.Status)</p>
+<p><strong>Deliver to:</strong> @Model.ShipName, @Model.ShipAddress, @Model.ShipPhone</p>
+<div class="table-responsive"><table class="table">
+    <thead><tr><th>Product</th><th>Unit price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+    <tbody>
+    @foreach (var i in Model.Items)
+    {
+        <tr><td>@i.ProductName</td><td>@i.UnitPrice.Money()</td><td>@i.Quantity</td><td>@((i.UnitPrice * i.Quantity).Money())</td></tr>
+    }
+    </tbody>
+    <tfoot>
+        <tr><td colspan="3" class="text-end">Delivery</td><td>@Model.DeliveryFee.Money()</td></tr>
+        <tr><th colspan="3" class="text-end">Total</th><th>@((Model.Payment?.Amount ?? 0m).Money())</th></tr>
+    </tfoot>
+</table></div>

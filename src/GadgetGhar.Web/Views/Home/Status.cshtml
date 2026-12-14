@@ -1,0 +1,5 @@
+@model int
+@{ ViewData["Title"] = "Error " + Model; }
+<h1>@(Model == 404 ? "Page not found" : "Request could not be completed")</h1>
+<p>Status code @Model.</p>
+<a asp-area="" asp-controller="Home" asp-action="Index">Back to home</a>

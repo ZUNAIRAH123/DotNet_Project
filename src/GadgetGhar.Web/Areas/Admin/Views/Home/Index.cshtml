@@ -1,0 +1,32 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
+<div class="row g-3 mb-4">
+    @foreach (var (label, value) in new[] {
+        ("Registered customers", Model.Customers.ToString()), ("Total products", Model.Products.ToString()),
+        ("Total orders", Model.Orders.ToString()), ("Total sales", Model.TotalSales.Money()),
+        ("Pending orders", Model.PendingOrders.ToString()) })
+    {
+        <div class="col-6 col-lg"><div class="card stat h-100"><div class="card-body">
+            <div class="text-muted small">@label</div><div class="h4 mb-0">@value</div>
+        </div></div></div>
+    }
+</div>
+<h2 class="h5">Recent orders</h2>
+<div class="table-responsive"><table class="table">
+    <thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Amount</th></tr></thead>
+    <tbody>
+    @foreach (var o in Model.RecentOrders)
+    {
+        <tr><td><a asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id">@o.OrderNumber</a></td>
+            <td>@o.OrderDate.Local()</td><td>@o.Status</td><td>@((o.Payment?.Amount ?? 0m).Money())</td></tr>
+    }
+    </tbody>
+</table></div>
+<h2 class="h5">Low stock (5 or fewer)</h2>
+@if (Model.LowStock.Count == 0) { <p>All products are well stocked.</p> }
+<ul>
+    @foreach (var p in Model.LowStock)
+    {
+        <li><a asp-controller="Products" asp-action="Edit" asp-route-id="@p.Id">@p.Name</a>: @p.Stock left</li>
+    }
+</ul>

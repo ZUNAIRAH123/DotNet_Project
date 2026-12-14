@@ -1,0 +1,17 @@
+@model List<Order>
+<div class="table-responsive"><table class="table">
+    <thead><tr><th>Order number</th><th>Date</th><th>Status</th><th>Payment</th><th>Amount</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.OrderNumber</td>
+            <td>@o.OrderDate.Local()</td>
+            <td>@o.Status</td>
+            <td>@o.Payment?.Status</td>
+            <td>@((o.Payment?.Amount ?? 0m).Money())</td>
+            <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id">View</a></td>
+        </tr>
+    }
+    </tbody>
+</table></div>

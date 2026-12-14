@@ -1,0 +1,10 @@
+<ul class="nav nav-pills mb-4">
+    @foreach (var (controller, label) in new[] { ("Home", "Dashboard"), ("Products", "Products"), ("Categories", "Categories"),
+        ("Orders", "Orders"), ("Customers", "Customers"), ("Reviews", "Reviews"), ("Reports", "Reports") })
+    {
+        var active = ViewContext.RouteData.Values["controller"]?.ToString() == controller ? "active" : "";
+        <li class="nav-item">
+            <a class="nav-link @active" asp-area="Admin" asp-controller="@controller" asp-action="Index">@label</a>
+        </li>
+    }
+</ul>

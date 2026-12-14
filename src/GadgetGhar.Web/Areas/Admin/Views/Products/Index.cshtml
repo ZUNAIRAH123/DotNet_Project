@@ -1,0 +1,20 @@
+@model List<Product>
+@{ ViewData["Title"] = "Manage products"; }
+<a class="btn btn-primary mb-3" asp-action="Edit">Add product</a>
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Visible</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td><td>@p.Category!.Name</td><td>@p.Price.Money()</td><td>@p.Stock</td><td>@(p.IsActive ? "Yes" : "No")</td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+                <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline" data-confirm="Delete this product?">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table></div>

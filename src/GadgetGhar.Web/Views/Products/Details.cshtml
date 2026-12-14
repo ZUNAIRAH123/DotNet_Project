@@ -1,0 +1,62 @@
+@model ProductDetailsViewModel
+@{
+    var p = Model.Product;
+    ViewData["Title"] = p.Name;
+}
+<div class="row g-4">
+    <div class="col-md-5"><img src="@(p.ImagePath ?? "/images/products/placeholder.svg")" class="img-fluid rounded border" alt="@p.Name" /></div>
+    <div class="col-md-7">
+        <h1 class="h3">@p.Name</h1>
+        <p class="text-muted">@p.Category!.Name
+            @if (Model.Reviews.Count > 0) { <span> | Rating @Model.AverageRating.ToString("0.0") / 5 (@Model.Reviews.Count)</span> }
+        </p>
+        <p class="h4">@p.Price.Money()</p>
+        <p>@p.Description</p>
+        @if (p.Stock == 0)
+        {
+            <span class="badge text-bg-secondary">Out of stock</span>
+        }
+        else
+        {
+            <p class="text-success">In stock: @p.Stock available</p>
+            @if (User.IsInRole(Roles.Customer))
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="productId" value="@p.Id" />
+                    <input type="number" name="quantity" value="1" min="1" max="@p.Stock" class="form-control qty" aria-label="Quantity" required />
+                    <button class="btn btn-primary">Add to cart</button>
+                </form>
+            }
+            else if (User.Identity?.IsAuthenticated != true)
+            {
+                <a class="btn btn-primary" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Login to buy</a>
+            }
+        }
+    </div>
+</div>
+
+<hr class="my-4" />
+<h2 class="h4">Reviews</h2>
+@if (Model.Reviews.Count == 0) { <p>No reviews yet.</p> }
+@foreach (var r in Model.Reviews)
+{
+    <div class="border-bottom py-2">
+        <strong>@(r.User?.Profile?.FullName ?? "Customer")</strong>
+        <span class="stars" aria-label="@r.Rating out of 5">@(new string('★', r.Rating))@(new string('☆', 5 - r.Rating))</span>
+        <p class="mb-0">@r.Comment</p>
+    </div>
+}
+@if (Model.CanReview)
+{
+    <form asp-action="AddReview" method="post" class="mt-4 col-md-6">
+        <h3 class="h5">Write a review</h3>
+        <input type="hidden" asp-for="NewReview.ProductId" />
+        <div class="mb-3"><label asp-for="NewReview.Rating" class="form-label">Rating</label>
+            <select asp-for="NewReview.Rating" class="form-select">
+                @for (var i = 5; i >= 1; i--) { <option value="@i">@i</option> }
+            </select></div>
+        <div class="mb-3"><label asp-for="NewReview.Comment" class="form-label">Comment</label>
+            <textarea asp-for="NewReview.Comment" class="form-control" rows="3"></textarea></div>
+        <button class="btn btn-primary">Submit review</button>
+    </form>
+}

@@ -1,0 +1,70 @@
+erDiagram
+    APPLICATIONUSER ||--o| CUSTOMERPROFILE : has
+    APPLICATIONUSER }o--o{ ROLE : "assigned via AspNetUserRoles"
+    APPLICATIONUSER ||--o{ ADDRESS : saves
+    APPLICATIONUSER ||--o| CART : owns
+    APPLICATIONUSER ||--o{ ORDER : places
+    APPLICATIONUSER ||--o{ REVIEW : writes
+    CATEGORY ||--o{ PRODUCT : contains
+    CART ||--o{ CARTITEM : holds
+    PRODUCT ||--o{ CARTITEM : "appears in"
+    ORDER ||--|{ ORDERITEM : contains
+    PRODUCT ||--o{ ORDERITEM : "sold as"
+    ORDER ||--|| PAYMENT : "paid by"
+    PRODUCT ||--o{ REVIEW : receives
+
+    APPLICATIONUSER { string Id PK
+        string Email
+        string PasswordHash
+        string PhoneNumber }
+    ROLE { string Id PK
+        string Name }
+    CUSTOMERPROFILE { int Id PK
+        string UserId FK
+        string FullName
+        string AlternatePhone }
+    ADDRESS { int Id PK
+        string UserId FK
+        string RecipientName
+        string Street
+        string City
+        bool IsDefault }
+    CATEGORY { int Id PK
+        string Name UK }
+    PRODUCT { int Id PK
+        int CategoryId FK
+        string Name
+        decimal Price
+        int Stock
+        string ImagePath
+        bool IsActive }
+    CART { int Id PK
+        string UserId FK }
+    CARTITEM { int Id PK
+        int CartId FK
+        int ProductId FK
+        int Quantity }
+    ORDER { int Id PK
+        string OrderNumber UK
+        string UserId FK
+        datetime OrderDate
+        string Status
+        decimal DeliveryFee
+        string ShipAddress }
+    ORDERITEM { int Id PK
+        int OrderId FK
+        int ProductId FK
+        string ProductName
+        decimal UnitPrice
+        int Quantity }
+    PAYMENT { int Id PK
+        int OrderId FK
+        string Method
+        string Status
+        decimal Amount }
+    REVIEW { int Id PK
+        int ProductId FK
+        string UserId FK
+        int Rating
+        string Comment
+        bool IsHidden }

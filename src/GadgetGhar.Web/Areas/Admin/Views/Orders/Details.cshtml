@@ -1,0 +1,19 @@
+@model Order
+@{
+    ViewData["Title"] = "Order " + Model.OrderNumber;
+    var next = OrderService.AllowedNext(Model.Status);
+}
+<partial name="_OrderSummary" model="Model" />
+<p>Account: @Model.User?.Email</p>
+@if (next.Count > 0)
+{
+    <div class="d-flex gap-2">
+        @foreach (var s in next)
+        {
+            <form asp-action="ChangeStatus" asp-route-id="@Model.Id" method="post" data-confirm="Change status to @s?">
+                <input type="hidden" name="status" value="@s" />
+                <button class="btn @(s == OrderStatus.Cancelled ? "btn-outline-danger" : "btn-primary")">Mark @s</button>
+            </form>
+        }
+    </div>
+}

@@ -1,0 +1,18 @@
+@model Order
+@{ ViewData["Title"] = "Order " + Model.OrderNumber; }
+<partial name="_OrderSummary" model="Model" />
+@if (Model.Status is OrderStatus.Pending or OrderStatus.Confirmed)
+{
+    <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" data-confirm="Cancel this order?">
+        <button class="btn btn-outline-danger">Cancel order</button>
+    </form>
+}
+@if (Model.Status == OrderStatus.Delivered)
+{
+    <p>Review your products:
+        @foreach (var i in Model.Items)
+        {
+            <a class="me-3" asp-controller="Products" asp-action="Details" asp-route-id="@i.ProductId">@i.ProductName</a>
+        }
+    </p>
+}

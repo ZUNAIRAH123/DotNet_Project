@@ -1,0 +1,21 @@
+@model SalesReportViewModel
+@{ ViewData["Title"] = "Sales reports"; }
+<form method="get" asp-action="Index" class="row g-2 mb-4 align-items-end">
+    <div class="col-auto"><label class="form-label" for="from">From</label><input type="date" id="from" name="from" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control" /></div>
+    <div class="col-auto"><label class="form-label" for="to">To</label><input type="date" id="to" name="to" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control" /></div>
+    <div class="col-auto"><button class="btn btn-primary">Show</button></div>
+    <div class="col-auto"><button class="btn btn-outline-secondary" type="button" data-print>Print</button></div>
+</form>
+<h2 class="h5">Daily sales (cancelled orders excluded)</h2>
+<table class="table"><thead><tr><th>Date</th><th>Orders</th><th>Amount</th></tr></thead><tbody>
+    @foreach (var d in Model.Daily) { <tr><td>@d.Date.ToString("dd MMM yyyy")</td><td>@d.Orders</td><td>@d.Amount.Money()</td></tr> }
+</tbody>
+<tfoot><tr><th>Total</th><th>@Model.Daily.Sum(d => d.Orders)</th><th>@Model.Daily.Sum(d => d.Amount).Money()</th></tr></tfoot></table>
+<h2 class="h5">Product-wise sales</h2>
+<table class="table"><thead><tr><th>Product</th><th>Quantity</th><th>Amount</th></tr></thead><tbody>
+    @foreach (var p in Model.ByProduct) { <tr><td>@p.Product</td><td>@p.Quantity</td><td>@p.Amount.Money()</td></tr> }
+</tbody></table>
+<h2 class="h5">Order status report</h2>
+<table class="table"><thead><tr><th>Status</th><th>Orders</th></tr></thead><tbody>
+    @foreach (var s in Model.ByStatus) { <tr><td>@s.Status</td><td>@s.Count</td></tr> }
+</tbody></table>
